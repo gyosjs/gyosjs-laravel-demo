@@ -136,6 +136,67 @@ test('core links and forms retain a no-JavaScript fallback', async ({ browser })
     await context.close();
 });
 
+test('Back shows the confirmed stock after a stocktake without replaying the save', async ({ page }) => {
+    let stocktakePosts = 0;
+    let productGets = 0;
+    page.on('request', request => {
+        const pathname = new URL(request.url()).pathname;
+        if (pathname === '/stocktake' && request.method() === 'POST') stocktakePosts++;
+        if (pathname === '/products' && request.method() === 'GET') productGets++;
+    });
+
+    const move = async (action, pathname) => {
+        const committed = page.waitForEvent('console', {
+            predicate: message => message.text() === `inventory-commit:${pathname}`,
+        });
+        await action();
+        await committed;
+        await expect(page).toHaveURL(url => url.pathname === pathname);
+    };
+    const menu = name => page.getByRole('navigation').getByRole('link', { name, exact: false });
+    const scrollTo = y => page.evaluate(y => {
+        window.scrollTo({ top: y, behavior: 'instant' });
+        return scrollY;
+    }, y);
+    const history = direction => page.evaluate(direction => window.history[direction](), direction);
+
+    await page.goto('/dashboard');
+    await page.evaluate(() => {
+        Gyos.onAfterNavigate(url => console.log('inventory-commit:' + new URL(url).pathname));
+    });
+    await move(() => menu('Products').evaluate(link => link.click()), '/products');
+    const cards = page.locator('.product-card');
+    await expect(cards).toHaveCount(12);
+    const availableIds = await cards.evaluateAll(elements => elements.map(card => card.dataset.productId));
+    const productsScroll = await scrollTo(420);
+    expect(productsScroll).toBeGreaterThan(100);
+    await move(() => menu('Stocktake').evaluate(link => link.click()), '/stocktake');
+    const id = await page.locator('.stocktake-row').evaluateAll((elements, ids) =>
+        elements.find(row => ids.includes(row.dataset.productId))?.dataset.productId, availableIds);
+    expect(id).toBeTruthy();
+    const count = page.locator(`#count-${id}`);
+    const savedStock = String(Number(await count.inputValue()) + 1);
+    await count.fill(savedStock);
+    await move(() => page.getByRole('button', { name: 'Save stocktake' }).first().press('Enter'), '/stocktake');
+    await expect(page.locator('.flash')).toContainText('Stocktake saved');
+    const savedScroll = await scrollTo(530);
+    expect(savedScroll).toBeGreaterThan(100);
+
+    await move(() => history('back'), '/stocktake');
+    const beforeProducts = productGets;
+    await move(() => history('back'), '/products');
+    const returnedCard = page.locator(`.product-card[data-product-id="${id}"]`);
+    await expect(returnedCard.locator('.product-card-meta span').last()).toHaveText(`${savedStock} in stock`);
+    expect(productGets - beforeProducts).toBe(1);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(productsScroll);
+
+    await move(() => history('forward'), '/stocktake');
+    await move(() => history('forward'), '/stocktake');
+    await expect(count).toHaveValue(savedStock);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(savedScroll);
+    expect(stocktakePosts).toBe(1);
+});
+
 test('delete confirmation can cancel a native server form', async ({ page }) => {
     await page.goto('/products?q=Arc');
     await page.getByRole('link', { name: /Arc Headphones/ }).first().click();

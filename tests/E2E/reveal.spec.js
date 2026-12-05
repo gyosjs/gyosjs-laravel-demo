@@ -32,7 +32,7 @@ for (const viaCreate of [false, true]) {
     });
 }
 
-test('overview metrics reveal on initial load, boosted visits and snapshot history', async ({ page }) => {
+test('overview metrics reveal on initial load, boosted visits and history traversal', async ({ page }) => {
     await page.goto('/');
     await expectRevealed(page.locator('.metric-card').first());
     await page.locator('nav a[href$="/stocktake"]').click();
