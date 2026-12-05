@@ -19,6 +19,7 @@ const samples = Number(process.env.BENCH_SAMPLES || 5);
 assert(Number.isInteger(samples) && samples > 0);
 const php = process.env.PHP_BINARY || 'php';
 const modes = ['native', 'published', 'candidate'];
+const installedProbe = process.env.BENCH_PROBE === 'installed-mutation';
 const profiles = { local: { latency: 0, cpu: 1 }, constrained: { latency: 80, cpu: 4 } };
 const temp = await mkdtemp(path.join(os.tmpdir(), 'gyos-inventory-'));
 const env = { ...process.env, APP_ENV: 'testing', APP_DEBUG: 'false',
@@ -37,11 +38,12 @@ async function start() {
     env.BENCH_ENTRY = '/build/' + manifest['resources/js/app.js'].file;
     const published = path.join(demo, 'node_modules/gyosjs');
     report.release = JSON.parse(await readFile(path.join(published, 'package.json'))).version;
-    assert.equal(report.release, '0.5.6');
     report.runtimeSha256 = {};
-    for (const [mode, root] of [['published', published], ['candidate', core]]) {
+    const builds = installedProbe ? [['published', published]] : [['published', published], ['candidate', core]];
+    for (const [mode, root] of builds) {
         const runtime = path.join(root, 'dist/gyos.csp.auto.esm.js');
         report.runtimeSha256[mode] = sha(await readFile(runtime));
+        if (installedProbe) continue;
         const bundle = await build({ root: demo, configFile: false, logLevel: 'error', publicDir: false,
             resolve: { alias: { 'gyosjs/csp/auto': runtime, 'gyosjs/styles.css': path.join(root, 'dist/gyos.css') } },
             build: { write: false, rollupOptions: { input: path.join(demo, 'resources/js/app.js') } } });
@@ -53,7 +55,7 @@ async function start() {
     // Serve the same Laravel routes and production assets. Only the selected app entry changes.
     await writeFile(path.join(temp, 'router.php'), `<?php
 $p = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-if ($p === getenv('BENCH_ENTRY')) {
+if ($p === getenv('BENCH_ENTRY') && !getenv('BENCH_INSTALLED')) {
     $mode = $_COOKIE['bench_mode'] ?? 'native';
     if (!in_array($mode, ['native','published','candidate'], true)) { http_response_code(400); return; }
     header('Content-Type: application/javascript'); header('Cache-Control: private, no-cache'); header('Vary: Cookie');
@@ -239,6 +241,7 @@ async function preloadAcrossSave(mode, iteration) {
     const { context, page, requests, errors } = await setup(mode, profiles.local);
     try {
         await page.goto(origin + '/stocktake');
+        if (installedProbe) assert.equal(await page.evaluate(() => window.Gyos?.version), report.release);
         const products = page.locator('nav a[href$="/products"]');
         const list = await context.request.get(origin + '/products');
         assert(list.ok());
@@ -308,9 +311,17 @@ async function retention(mode) {
 }
 
 try {
+    if (installedProbe) env.BENCH_INSTALLED = '1';
     await start();
     await mkdir(path.dirname(output), { recursive: true });
-    if (process.env.BENCH_PROBE === 'mutation') {
+    if (installedProbe) {
+        const result = await preloadAcrossSave('published', 1);
+        assert.equal(result.visible, result.server);
+        assert.equal(result.hoverGets, 1);
+        assert.equal(result.visitGets, 1);
+        report.probes = [result];
+        console.log(JSON.stringify({ version: report.release, ...result }));
+    } else if (process.env.BENCH_PROBE === 'mutation') {
         report.probes = [];
         for (let i = 0; i < samples; i++) {
             for (const mode of modes) report.probes.push(await preloadAcrossSave(mode, i + 1));

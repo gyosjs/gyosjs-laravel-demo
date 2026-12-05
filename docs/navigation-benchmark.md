@@ -41,6 +41,8 @@ Raw timing samples, hook durations, hover events, Back outcomes, heap readings a
 
 ## Reproduce
 
+The original comparison used the 0.5.6 dependency. To reproduce those results, use Inventory commit `745d3e7` and the core commit listed above.
+
 Install Inventory's Composer and npm dependencies, create its local Laravel environment, and run `npm run build`. Install the core checkout's dependencies and build its current `dist` too. Use Node 22+ and local Chrome. Set `PHP_BINARY` if the desired PHP 8.3+ executable is outside PATH. Close Inventory's Vite development server before measuring. Run the following from the Inventory root.
 
 ```sh
@@ -55,6 +57,14 @@ $env:BENCH_SAMPLES = '3'
 node scripts/benchmark-navigation.mjs ../Gyosjs test-results/preload-mutation.json
 Remove-Item Env:BENCH_PROBE
 Remove-Item Env:BENCH_SAMPLES
+```
+
+To check only the currently installed release against the Stocktake regression, build Inventory first and run the following from its root. This runs one browser session against the Vite production bundle and checks the saved stock plus the two Products GETs on opposite sides of the save.
+
+```powershell
+$env:BENCH_PROBE = 'installed-mutation'
+node scripts/benchmark-navigation.mjs
+Remove-Item Env:BENCH_PROBE
 ```
 
 ## What the measurements cover
