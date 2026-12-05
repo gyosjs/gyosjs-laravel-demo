@@ -78,7 +78,7 @@ import Gyos from 'gyosjs/csp/auto';
 import 'gyosjs/styles.css';
 ```
 
-The main layout uses `g-boost`, `g-outlet`, `g-snapshot`, and a per-response CSP nonce. Product forms and Stocktake use named scopes, reactive bindings, and standard named inputs. Search, validation, bulk updates, and redirects deliberately remain server-owned. See the [GyosJS documentation](https://gyosjs.dev) for the API and lifecycle details.
+The main layout uses `g-boost`, `g-outlet`, and a per-response CSP nonce. Full-page Back and Forward visits fetch current server HTML so the product list shows confirmed counts after a stocktake. Product forms and Stocktake use named scopes, reactive bindings, and standard named inputs. Search, validation, bulk updates, and redirects deliberately remain server-owned. See the [GyosJS documentation](https://gyosjs.dev) for the API and lifecycle details.
 
 See the [Inventory navigation benchmark](docs/navigation-benchmark.md) for native and boosted browser runs, stock freshness checks, and reproduction instructions.
 
