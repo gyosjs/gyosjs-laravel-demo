@@ -1,0 +1,1423 @@
+{
+  "profiles": {
+    "local": {
+      "latency": 0,
+      "cpu": 1
+    },
+    "constrained": {
+      "latency": 80,
+      "cpu": 4
+    }
+  },
+  "samples": 5,
+  "rows": [
+    {
+      "mode": "native",
+      "profile": "local",
+      "iteration": 1,
+      "visits": {
+        "cold": {
+          "readyMs": 928,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 537,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 462,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 134,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "local",
+      "iteration": 1,
+      "visits": {
+        "cold": {
+          "readyMs": 818,
+          "swapToAfterMs": 43.5,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 885,
+          "swapToAfterMs": 30.300000071525574,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 455,
+          "swapToAfterMs": 33.200000047683716,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          1064
+        ],
+        "hoversMs": [
+          0,
+          1087
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 127,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "local",
+      "iteration": 1,
+      "visits": {
+        "cold": {
+          "readyMs": 795,
+          "swapToAfterMs": 40.39999997615814,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 818,
+          "swapToAfterMs": 27.899999976158142,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 432,
+          "swapToAfterMs": 20.5,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          664
+        ],
+        "hoversMs": [
+          0,
+          667
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 104,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "local",
+      "iteration": 2,
+      "visits": {
+        "cold": {
+          "readyMs": 768,
+          "swapToAfterMs": 36.60000002384186,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 678,
+          "swapToAfterMs": 19.399999976158142,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 444,
+          "swapToAfterMs": 19.5,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          647
+        ],
+        "hoversMs": [
+          0,
+          649
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 69,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "local",
+      "iteration": 2,
+      "visits": {
+        "cold": {
+          "readyMs": 960,
+          "swapToAfterMs": 53.89999997615814,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 742,
+          "swapToAfterMs": 32.300000071525574,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 443,
+          "swapToAfterMs": 19,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          714
+        ],
+        "hoversMs": [
+          0,
+          716
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 61,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "local",
+      "iteration": 2,
+      "visits": {
+        "cold": {
+          "readyMs": 393,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 354,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 326,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 125,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "local",
+      "iteration": 3,
+      "visits": {
+        "cold": {
+          "readyMs": 815,
+          "swapToAfterMs": 36.5,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 776,
+          "swapToAfterMs": 30.100000023841858,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 443,
+          "swapToAfterMs": 23.799999952316284,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          742
+        ],
+        "hoversMs": [
+          0,
+          748
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 72,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "local",
+      "iteration": 3,
+      "visits": {
+        "cold": {
+          "readyMs": 430,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 329,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 357,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 186,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "local",
+      "iteration": 3,
+      "visits": {
+        "cold": {
+          "readyMs": 949,
+          "swapToAfterMs": 42.200000047683716,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 879,
+          "swapToAfterMs": 31.59999990463257,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 441,
+          "swapToAfterMs": 25.600000023841858,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          729
+        ],
+        "hoversMs": [
+          0,
+          732
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 67,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "local",
+      "iteration": 4,
+      "visits": {
+        "cold": {
+          "readyMs": 486,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 416,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 480,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 181,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "local",
+      "iteration": 4,
+      "visits": {
+        "cold": {
+          "readyMs": 749,
+          "swapToAfterMs": 33.800000071525574,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 817,
+          "swapToAfterMs": 23,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 444,
+          "swapToAfterMs": 20.800000071525574,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          682
+        ],
+        "hoversMs": [
+          0,
+          683
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 101,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "local",
+      "iteration": 4,
+      "visits": {
+        "cold": {
+          "readyMs": 798,
+          "swapToAfterMs": 40.799999952316284,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 717,
+          "swapToAfterMs": 22.700000047683716,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 443,
+          "swapToAfterMs": 21.200000047683716,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          630
+        ],
+        "hoversMs": [
+          0,
+          632
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 102,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "local",
+      "iteration": 5,
+      "visits": {
+        "cold": {
+          "readyMs": 934,
+          "swapToAfterMs": 40.300000071525574,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 768,
+          "swapToAfterMs": 28.800000071525574,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 442,
+          "swapToAfterMs": 20.699999928474426,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          881
+        ],
+        "hoversMs": [
+          0,
+          897
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 80,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "local",
+      "iteration": 5,
+      "visits": {
+        "cold": {
+          "readyMs": 957,
+          "swapToAfterMs": 56.700000047683716,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 812,
+          "swapToAfterMs": 29.300000071525574,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 443,
+          "swapToAfterMs": 21,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          665
+        ],
+        "hoversMs": [
+          0,
+          666
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 103,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "local",
+      "iteration": 5,
+      "visits": {
+        "cold": {
+          "readyMs": 375,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 318,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 528,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 134,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "constrained",
+      "iteration": 1,
+      "visits": {
+        "cold": {
+          "readyMs": 565,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 644,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 519,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 637,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "constrained",
+      "iteration": 1,
+      "visits": {
+        "cold": {
+          "readyMs": 1034,
+          "swapToAfterMs": 172.40000009536743,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 1321,
+          "swapToAfterMs": 75.29999995231628,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 753,
+          "swapToAfterMs": 208.89999997615814,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          1060
+        ],
+        "hoversMs": [
+          0,
+          1058
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 730,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "constrained",
+      "iteration": 1,
+      "visits": {
+        "cold": {
+          "readyMs": 1065,
+          "swapToAfterMs": 204,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 1156,
+          "swapToAfterMs": 174.89999997615814,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 688,
+          "swapToAfterMs": 158.69999992847443,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          933
+        ],
+        "hoversMs": [
+          0,
+          937
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 525,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "constrained",
+      "iteration": 2,
+      "visits": {
+        "cold": {
+          "readyMs": 1057,
+          "swapToAfterMs": 212.79999995231628,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 1004,
+          "swapToAfterMs": 154.10000002384186,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 802,
+          "swapToAfterMs": 221.39999997615814,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          1053
+        ],
+        "hoversMs": [
+          0,
+          1054
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 440,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "constrained",
+      "iteration": 2,
+      "visits": {
+        "cold": {
+          "readyMs": 1371,
+          "swapToAfterMs": 370.2999999523163,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 1100,
+          "swapToAfterMs": 121.10000002384186,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 595,
+          "swapToAfterMs": 111.79999995231628,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          1109
+        ],
+        "hoversMs": [
+          0,
+          1111
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 488,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "constrained",
+      "iteration": 2,
+      "visits": {
+        "cold": {
+          "readyMs": 619,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 599,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 611,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 858,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "constrained",
+      "iteration": 3,
+      "visits": {
+        "cold": {
+          "readyMs": 1137,
+          "swapToAfterMs": 183.79999995231628,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 971,
+          "swapToAfterMs": 118.70000004768372,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 624,
+          "swapToAfterMs": 125.5,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          1063
+        ],
+        "hoversMs": [
+          0,
+          1062
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 677,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "constrained",
+      "iteration": 3,
+      "visits": {
+        "cold": {
+          "readyMs": 562,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 608,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 594,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 798,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "constrained",
+      "iteration": 3,
+      "visits": {
+        "cold": {
+          "readyMs": 1114,
+          "swapToAfterMs": 201.69999992847443,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 1007,
+          "swapToAfterMs": 169.70000004768372,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 623,
+          "swapToAfterMs": 136.5,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          989
+        ],
+        "hoversMs": [
+          0,
+          995
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 800,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "constrained",
+      "iteration": 4,
+      "visits": {
+        "cold": {
+          "readyMs": 759,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 746,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 918,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 677,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "constrained",
+      "iteration": 4,
+      "visits": {
+        "cold": {
+          "readyMs": 1341,
+          "swapToAfterMs": 260.1999999284744,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 909,
+          "swapToAfterMs": 102.5,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 661,
+          "swapToAfterMs": 152.90000009536743,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          1096
+        ],
+        "hoversMs": [
+          0,
+          1095
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 473,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "constrained",
+      "iteration": 4,
+      "visits": {
+        "cold": {
+          "readyMs": 1131,
+          "swapToAfterMs": 198.80000007152557,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 973,
+          "swapToAfterMs": 113.29999995231628,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 570,
+          "swapToAfterMs": 117.20000004768372,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          852
+        ],
+        "hoversMs": [
+          0,
+          855
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 740,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "published",
+      "profile": "constrained",
+      "iteration": 5,
+      "visits": {
+        "cold": {
+          "readyMs": 1144,
+          "swapToAfterMs": 289.5,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 1351,
+          "swapToAfterMs": 227,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 693,
+          "swapToAfterMs": 190.10000002384186,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          1045
+        ],
+        "hoversMs": [
+          0,
+          1051
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 413,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "candidate",
+      "profile": "constrained",
+      "iteration": 5,
+      "visits": {
+        "cold": {
+          "readyMs": 1057,
+          "swapToAfterMs": 216.5,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 968,
+          "swapToAfterMs": 136.60000002384186,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 649,
+          "swapToAfterMs": 141.09999990463257,
+          "gets": 2
+        }
+      },
+      "quickViewGets": 1,
+      "partialHover": {
+        "requestsMs": [
+          0,
+          1046
+        ],
+        "hoversMs": [
+          0,
+          1042
+        ]
+      },
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 749,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "BODY",
+          "bfcache": false
+        }
+      }
+    },
+    {
+      "mode": "native",
+      "profile": "constrained",
+      "iteration": 5,
+      "visits": {
+        "cold": {
+          "readyMs": 850,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "warm": {
+          "readyMs": 740,
+          "swapToAfterMs": null,
+          "gets": 1
+        },
+        "preloaded": {
+          "readyMs": 620,
+          "swapToAfterMs": null,
+          "gets": 1
+        }
+      },
+      "quickViewGets": 1,
+      "back": {
+        "old": 13,
+        "server": 14,
+        "visible": 13,
+        "elapsedMs": 895,
+        "productGets": 0,
+        "before": {
+          "y": 0,
+          "focus": "A"
+        },
+        "after": {
+          "y": 0,
+          "focus": "A",
+          "bfcache": true
+        }
+      }
+    }
+  ],
+  "retention": [
+    {
+      "mode": "native",
+      "visits": 30,
+      "backs": 10,
+      "backGets": 4,
+      "heapBefore": 623512,
+      "heapAfter": 2802708
+    },
+    {
+      "mode": "published",
+      "visits": 30,
+      "backs": 10,
+      "backGets": 0,
+      "heapBefore": 1340416,
+      "heapAfter": 1945020
+    },
+    {
+      "mode": "candidate",
+      "visits": 30,
+      "backs": 10,
+      "backGets": 0,
+      "heapBefore": 1340380,
+      "heapAfter": 1911744
+    }
+  ],
+  "release": "0.5.6",
+  "runtimeSha256": {
+    "published": "dadf8b81cafc0676e63c43c289562526bdebfa0f2e55047f2964a5733b269cdd",
+    "candidate": "789e486ca1af4e7958dfc34c27bdc4d56613200781035e97d2ef9d6bacdfd8f3"
+  },
+  "host": {
+    "browser": "158.0.8127.108",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "node": "v25.9.0",
+    "php": "8.4.3"
+  }
+}
