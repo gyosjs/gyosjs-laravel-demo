@@ -10,6 +10,10 @@ For the next core milestone, test discarding pre-mutation preloads after a succe
 
 The second priority is the redundant hover GET. A fix should cover a retained trigger in a partial swap and a replacement nav link at the same pointer position. Also test a deliberate later hover, query changes and genuine revisits. The fixture supplies no measured case for a global invalidation graph or a streaming rewrite.
 
+## Preload fix verification
+
+We repeated the Stocktake save and Products visit with the same Laravel routes and fresh SQLite sessions. The runtime candidate in core commit `6fcca26` showed 1 immediately in all three runs, with one Products GET at activation. The 0.5.6 control showed 0 in all three runs and made zero Products GETs at activation. Native showed 1 in all three runs. Each test verified the saved number independently against server-rendered HTML. [Verification samples and runtime hashes](benchmark-results/preload-mutation-fixed.json)
+
 ## Results
 
 Measured on 2026-12-05 with Chrome 158.0.8127.108, Windows, Intel i5-10210U, PHP 8.4.3 and Node 25.9.0. Each cell is median / nearest-rank p95 in milliseconds over five samples. At this sample size p95 is the slowest observation. Native in the hover column waits only for hover and click. It has no Gyos preload.

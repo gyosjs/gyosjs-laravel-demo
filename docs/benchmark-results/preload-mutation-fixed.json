@@ -1,0 +1,119 @@
+{
+  "profiles": {
+    "local": {
+      "latency": 0,
+      "cpu": 1
+    },
+    "constrained": {
+      "latency": 80,
+      "cpu": 4
+    }
+  },
+  "samples": 3,
+  "rows": [],
+  "retention": [],
+  "release": "0.5.6",
+  "runtimeSha256": {
+    "published": "dadf8b81cafc0676e63c43c289562526bdebfa0f2e55047f2964a5733b269cdd",
+    "candidate": "d9578767aec2e2a0ba82d786c3ff87145950fed2ff1cfcf86f0fbe1b2a916f8b"
+  },
+  "host": {
+    "browser": "158.0.8127.108",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "node": "v25.9.0",
+    "php": "8.4.3"
+  },
+  "probes": [
+    {
+      "mode": "native",
+      "iteration": 1,
+      "old": 0,
+      "server": 1,
+      "visible": 1,
+      "reloaded": 1,
+      "hoverGets": 0,
+      "visitGets": 1
+    },
+    {
+      "mode": "published",
+      "iteration": 1,
+      "old": 0,
+      "server": 1,
+      "visible": 0,
+      "reloaded": 1,
+      "hoverGets": 1,
+      "visitGets": 0
+    },
+    {
+      "mode": "candidate",
+      "iteration": 1,
+      "old": 0,
+      "server": 1,
+      "visible": 1,
+      "reloaded": 1,
+      "hoverGets": 1,
+      "visitGets": 1
+    },
+    {
+      "mode": "native",
+      "iteration": 2,
+      "old": 0,
+      "server": 1,
+      "visible": 1,
+      "reloaded": 1,
+      "hoverGets": 0,
+      "visitGets": 1
+    },
+    {
+      "mode": "published",
+      "iteration": 2,
+      "old": 0,
+      "server": 1,
+      "visible": 0,
+      "reloaded": 1,
+      "hoverGets": 1,
+      "visitGets": 0
+    },
+    {
+      "mode": "candidate",
+      "iteration": 2,
+      "old": 0,
+      "server": 1,
+      "visible": 1,
+      "reloaded": 1,
+      "hoverGets": 1,
+      "visitGets": 1
+    },
+    {
+      "mode": "native",
+      "iteration": 3,
+      "old": 0,
+      "server": 1,
+      "visible": 1,
+      "reloaded": 1,
+      "hoverGets": 0,
+      "visitGets": 1
+    },
+    {
+      "mode": "published",
+      "iteration": 3,
+      "old": 0,
+      "server": 1,
+      "visible": 0,
+      "reloaded": 1,
+      "hoverGets": 1,
+      "visitGets": 0
+    },
+    {
+      "mode": "candidate",
+      "iteration": 3,
+      "old": 0,
+      "server": 1,
+      "visible": 1,
+      "reloaded": 1,
+      "hoverGets": 1,
+      "visitGets": 1
+    }
+  ]
+}
