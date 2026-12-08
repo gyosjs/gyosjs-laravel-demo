@@ -1,4 +1,7 @@
-<div id="product-grid" class="product-grid" g-scope="{}">
+<div id="product-grid" class="product-grid" g-scope="CatalogGrid">
+    @unless ($appendResponse)
+        <p class="field-error catalog-load-error" role="status" g-show="loadError" g-text="loadError" g-cloak></p>
+    @endunless
     @forelse ($products as $product)
         @include('products.partials.card', ['product' => $product])
     @empty
@@ -16,6 +19,10 @@
             g-noscroll
             g-router-spin
             g-router-remove
+            @click="loadMore($event)"
+            :aria-busy="loading"
+            aria-label="Load 12 more"
+            g-text="loading ? 'Loading…' : 'Load 12 more'"
         >Load 12 more</a>
     @endif
 </div>

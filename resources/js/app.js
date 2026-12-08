@@ -34,6 +34,65 @@ Gyos.scope('ConfirmAction', () => ({
     },
 }));
 
+Gyos.scope('CatalogGrid', () => {
+    let pending;
+    let stopWatchingNavigation;
+
+    return {
+        loading: false,
+        loadError: '',
+        onMount() {
+            stopWatchingNavigation = Gyos.onBeforeNavigate((_, navigation) => {
+                // Quick view only replaces the modal and can run alongside pagination.
+                if (navigation.trigger?.getAttribute('g-target') !== '#modal-shell') pending?.abort();
+            });
+        },
+        onUnmount() {
+            stopWatchingNavigation?.();
+            pending?.abort();
+            pending = undefined;
+        },
+        async loadMore(event) {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            event.preventDefault();
+            if (this.loading) return;
+
+            const link = event.currentTarget;
+            const controller = new AbortController();
+            pending = controller;
+            this.loading = true;
+            this.loadError = '';
+            try {
+                const response = await fetch(link.getAttribute('g-router-link'), {
+                    headers: { Accept: 'text/html' },
+                    signal: controller.signal,
+                });
+                if (!response.ok || response.redirected || !response.headers.get('content-type')?.startsWith('text/html')) {
+                    throw new Error('Unexpected catalog page response');
+                }
+                const source = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('#product-grid');
+                if (!source?.querySelector('.product-card')) throw new Error('Missing catalog products');
+                if (controller.signal.aborted || !link.isConnected) return;
+
+                const newItems = Array.from(source.children, child => document.importNode(child, true));
+                const restoreFocus = document.activeElement === link;
+                Gyos.cleanup(link);
+                link.replaceWith(...newItems);
+                newItems.forEach(item => Gyos.mountTree(item));
+                if (restoreFocus) newItems[0].querySelector('a')?.focus({ preventScroll: true });
+            } catch {
+                if (!controller.signal.aborted) this.loadError = 'Could not load more products. Try again.';
+            } finally {
+                if (pending === controller) {
+                    pending = undefined;
+                    this.loading = false;
+                }
+            }
+        },
+    };
+});
+
 Gyos.scope('Stocktake', () => ({
     expected: {},
     counts: {},
