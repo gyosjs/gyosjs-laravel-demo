@@ -159,6 +159,7 @@ button, input, select, textarea { font: inherit; }
 .product-card-actions { display: flex; gap: 8px; margin-top: 16px; }
 .product-card-actions .button { flex: 1; min-height: 36px; padding: 0 10px; font-size: 12px; }
 .load-more { grid-column: 1 / -1; margin: 14px auto 0; min-width: 190px; }
+.catalog-load-error { grid-column: 1 / -1; }
 
 .flash { margin: 18px clamp(22px,4vw,64px) 0; padding: 13px 16px; border: 1px solid var(--success); background: #e5f0e8; color: #164d35; display: flex; justify-content: space-between; align-items: center; }
 .flash button { border: 0; background: transparent; cursor: pointer; font-size: 18px; }
